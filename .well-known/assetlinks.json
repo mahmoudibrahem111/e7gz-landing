@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.e7gz.app",
+      "sha256_cert_fingerprints": [
+        "1A:58:5A:F0:92:BB:E0:5E:3B:B3:61:57:49:D4:D1:69:02:2D:14:F2:3D:0A:37:C8:C5:54:F6:9F:3C:29:F5:D1"
+      ]
+    }
+  }
+]

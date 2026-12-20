@@ -4,24 +4,27 @@ document.documentElement.classList.add("js-ready");
 const hamburger = document.getElementById("hamburger");
 const navLinks = document.getElementById("navLinks");
 
-hamburger.addEventListener("click", () => {
-  const open = navLinks.classList.toggle("open");
-  hamburger.classList.toggle("open", open);
-  hamburger.setAttribute("aria-expanded", open);
-});
+if (hamburger && navLinks) {
+  hamburger.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    hamburger.classList.toggle("open", open);
+    hamburger.setAttribute("aria-expanded", String(open));
+  });
 
-navLinks.querySelectorAll("a").forEach((link) =>
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    hamburger.classList.remove("open");
-    hamburger.setAttribute("aria-expanded", "false");
-  })
-);
+  navLinks.querySelectorAll("a").forEach((link) =>
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      hamburger.classList.remove("open");
+      hamburger.setAttribute("aria-expanded", "false");
+    })
+  );
+}
 
 // Navbar state once the page moves
 const navbarEl = document.getElementById("navbar");
-const syncNavbar = () =>
-  navbarEl.classList.toggle("scrolled", window.scrollY > 12);
+const syncNavbar = () => {
+  if (navbarEl) navbarEl.classList.toggle("scrolled", window.scrollY > 12);
+};
 window.addEventListener("scroll", syncNavbar, { passive: true });
 syncNavbar();
 
@@ -47,7 +50,9 @@ setActive();
 function activateTab(group, targetId) {
   const tabs = document.querySelector(`.seg-tabs[data-group="${group}"]`);
   if (!tabs) return;
-  tabs.querySelectorAll(".seg-tab").forEach((b) => b.classList.toggle("active", b.dataset.target === targetId));
+  tabs.querySelectorAll(".seg-tab").forEach((b) =>
+    b.classList.toggle("active", b.dataset.target === targetId)
+  );
   document.querySelectorAll(`.tab-panel[data-group="${group}"]`).forEach((panel) => {
     const show = panel.id === targetId;
     panel.classList.toggle("active", show);
@@ -70,7 +75,8 @@ if (window.location.hash === "#owners") {
   document.getElementById("features")?.scrollIntoView({ behavior: "smooth" });
 }
 
-// Reveal on scroll
+// Reveal on scroll (progressive + safe fallback so nothing ever stays invisible)
+const revealEls = Array.from(document.querySelectorAll(".reveal"));
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -81,58 +87,90 @@ if ("IntersectionObserver" in window) {
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.01, rootMargin: "0px 0px -24px 0px" }
   );
 
-  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  revealEls.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 1.05) {
+      el.classList.add("visible");
+    } else {
+      observer.observe(el);
+    }
+  });
+
+  // Safety net: ensure any element above the fold on hash-jump/fast-scroll reveals
+  window.addEventListener(
+    "scroll",
+    () => {
+      revealEls.forEach((el) => {
+        if (!el.classList.contains("visible") && el.getBoundingClientRect().top < window.innerHeight) {
+          el.classList.add("visible");
+          observer.unobserve(el);
+        }
+      });
+    },
+    { passive: true }
+  );
 } else {
-  document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
+  revealEls.forEach((el) => el.classList.add("visible"));
 }
 
-// Download countdown (APK links only — web app buttons open instantly)
-document.querySelectorAll(".dl-item .btn-primary, .dl-item .btn-dark").forEach((btn) => {
-  const url = btn.getAttribute("href");
-  if (!url || url === "#" || !url.includes("download/apk")) return;
-  const note = btn.closest(".dl-item")?.querySelector(".dl-note");
-  let timer = null;
+// Click-to-play YouTube owner walkthrough cards (zero iframe weight until clicked)
+document.querySelectorAll(".demo-card[data-yt]").forEach((card) => {
+  const ytId = card.getAttribute("data-yt");
+  const thumbBtn = card.querySelector(".demo-thumb");
+  if (!ytId || !thumbBtn) return;
 
-  btn.addEventListener("click", function (e) {
-    e.preventDefault();
-    if (btn.classList.contains("dl-counting")) return;
+  thumbBtn.addEventListener("click", () => {
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`;
+    iframe.title = card.querySelector("h4")?.textContent || "E7GZ Owner Walkthrough";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    iframe.allowFullscreen = true;
+    iframe.className = "demo-iframe";
 
-    // capture current (possibly translated) content at click time
-    const originalHTML = btn.innerHTML;
-    const originalNote = note?.textContent || "";
-
-    btn.classList.add("dl-counting");
-    btn.style.pointerEvents = "none";
-    btn.style.opacity = "0.5";
-    let remaining = 3;
-
-    const isAr = document.documentElement.lang === "ar";
-    const noteCount = (n) =>
-      isAr ? `سيبدأ التنزيل خلال ${n} ث` : `Download will start in ${n} sec`;
-    const noteRetry = isAr ? "لم يبدأ التنزيل؟ اضغط لإعادة المحاولة" : "Download didn't start? Tap to retry";
-
-    if (note) note.textContent = noteCount(remaining);
-
-    timer = setInterval(() => {
-      remaining--;
-      if (remaining > 0) {
-        if (note) note.textContent = noteCount(remaining);
-      } else {
-        clearInterval(timer);
-        window.location.href = url;
-
-        // Fallback: if download didn't trigger in 2s, show retry
-        setTimeout(() => {
-          btn.classList.remove("dl-counting");
-          btn.style.pointerEvents = "";
-          btn.style.opacity = "";
-          btn.innerHTML = originalHTML;
-          if (note) note.textContent = noteRetry;
-        }, 2000);
-      }
-    }, 1000);
+    const wrap = document.createElement("div");
+    wrap.className = "demo-player";
+    wrap.appendChild(iframe);
+    thumbBtn.replaceWith(wrap);
   });
 });
+
+// Smart OS-aware sticky mobile CTA bar
+(function () {
+  const bar = document.getElementById("mobileStickyCta");
+  const link = document.getElementById("mobileStickyLink");
+  const label = document.getElementById("mobileStickyText");
+  const closeBtn = document.getElementById("mobileStickyClose");
+  if (!bar || !link || !label) return;
+
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  if (isIOS) {
+    link.href = "https://www.e7gz.app";
+    label.setAttribute("data-i18n", "sticky.ios");
+    label.textContent =
+      document.documentElement.lang === "ar"
+        ? "افتح تطبيق الويب (آيفون)"
+        : "Open Web App (iPhone)";
+  }
+
+  let dismissed = false;
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      dismissed = true;
+      bar.classList.remove("show");
+      bar.setAttribute("aria-hidden", "true");
+    });
+  }
+
+  const syncBar = () => {
+    if (dismissed) return;
+    const show = window.innerWidth <= 640 && window.scrollY > 460;
+    bar.classList.toggle("show", show);
+    bar.setAttribute("aria-hidden", String(!show));
+  };
+  window.addEventListener("scroll", syncBar, { passive: true });
+  window.addEventListener("resize", syncBar, { passive: true });
+  syncBar();
+})();

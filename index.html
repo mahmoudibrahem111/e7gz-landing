@@ -36,7 +36,7 @@
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css?v=20261220-v2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -58,7 +58,7 @@
             "@id": "https://e7gz.app/#website",
             "url": "https://e7gz.app/",
             "name": "E7GZ",
-            "description": "Book football, padel and multi-sport courts in Egypt — find venues, check live availability and pay online.",
+            "description": "Book football, padel and multi-sport courts in Egypt — find venues, check live availability and pay via InstaPay.",
             "publisher": { "@id": "https://e7gz.app/#org" },
             "inLanguage": ["en", "ar"]
           },
@@ -70,10 +70,56 @@
             "applicationCategory": "SportsApplication",
             "url": "https://www.e7gz.app",
             "downloadUrl": "https://play.google.com/store/apps/details?id=com.e7gz.app",
-            "description": "E7GZ lets players discover and book football, padel and multi-sport courts in Egypt with real-time availability and online payment, and lets venue owners list courts, set hours and prices, and manage bookings.",
+            "description": "E7GZ lets players discover and book football, padel and multi-sport courts in Egypt with real-time availability, InstaPay payments, slot waitlist alerts, and QR check-in — and lets venue owners manage bookings, QR check-in, slot locks, and platform dues.",
             "inLanguage": ["en", "ar"],
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" },
             "publisher": { "@id": "https://e7gz.app/#org" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://e7gz.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I book and pay for a court on E7GZ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Pick a venue, choose your court and available hours, then pay in full or with a deposit via InstaPay and upload your transfer screenshot so the owner confirms your booking."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does E7GZ work on iPhone?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Open www.e7gz.app in Safari and tap Add to Home Screen — it runs full-screen just like a native app with no App Store download needed."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What if the time slot I want is already booked?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Tap Notify Me on any booked slot to join the Slot Waitlist. You will receive an instant notification the moment that slot opens up."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does QR Check-in work at the stadium?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Every confirmed booking generates a unique single-use QR pass. The venue owner scans it in under a second to confirm attendance and prevent duplicate or old entries."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much does it cost to list my court on E7GZ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Listing your venue is completely free with 0% commission during your first month. Owners track every app booking, net earnings, and settlements transparently inside Platform Dues."
+                }
+              }
+            ]
           }
         ]
       }
@@ -96,6 +142,7 @@
           <a href="#screenshots" class="nav-link" data-i18n="nav.screenshots">Screenshots</a>
           <a href="#how-it-works" class="nav-link" data-i18n="nav.how">How It Works</a>
           <a href="#list-court" class="nav-link" data-i18n="nav.venues">For Venues</a>
+          <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
           <a href="#install" class="nav-link" data-i18n="nav.install">Install</a>
         </nav>
         <div class="nav-cta">
@@ -181,8 +228,8 @@
               </svg>
             </span>
             <span>
-              <strong data-i18n="trust.pay.t">Secure payments</strong>
-              <em data-i18n="trust.pay.s">Encrypted checkout</em>
+              <strong data-i18n="trust.pay.t">InstaPay checkout</strong>
+              <em data-i18n="trust.pay.s">Full or deposit</em>
             </span>
           </li>
           <li>
@@ -304,12 +351,7 @@
           <div class="features-grid">
             <div class="feature-card reveal">
               <span class="feature-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <path d="m9 6-6 3v12l6-3 6 3 6-3V3l-6 3-6-3z" />
                   <path d="M9 6v12" />
                   <path d="m15 9v12" />
@@ -320,9 +362,7 @@
                 <span class="fc-badge" data-i18n="badge.players">Players</span>
               </div>
               <p data-i18n="feat1.desc">
-                Browse stadiums near you on a map, filter by pitch type —
-                5-a-side, 7-a-side, indoor futsal — compare prices, and save
-                favorites.
+                Browse football, padel, tennis &amp; basketball courts near you, filter by city and pitch size, compare EGP prices, and save favorites.
               </p>
               <div class="fc-foot">
                 <span class="fc-tag" data-i18n="feat1.tag">Explore</span>
@@ -331,39 +371,27 @@
             </div>
             <div class="feature-card reveal">
               <span class="feature-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <rect x="3" y="4" width="18" height="18" rx="2" />
                   <path d="M16 2v4M8 2v4M3 10h18" />
                   <path d="m9 15 2 2 4-4" />
                 </svg>
               </span>
               <div class="fc-head">
-                <h3 data-i18n="feat2.title">Instant Slot Booking</h3>
+                <h3 data-i18n="feat2.title">Instant Booking &amp; InstaPay</h3>
                 <span class="fc-badge" data-i18n="badge.players">Players</span>
               </div>
               <p data-i18n="feat2.desc">
-                Pick a venue, see real-time availability with live prices in
-                EGP, choose your slot, and pay securely with cards or mobile
-                wallets.
+                See real-time availability with day &amp; night EGP prices, pay in full or with a deposit via InstaPay, and upload your receipt in seconds.
               </p>
               <div class="fc-foot">
-                <span class="fc-tag" data-i18n="feat2.tag">Payments</span>
+                <span class="fc-tag" data-i18n="feat2.tag">InstaPay</span>
                 <span class="fc-num">02</span>
               </div>
             </div>
             <div class="feature-card reveal">
               <span class="feature-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
                   <circle cx="9" cy="7" r="4" />
                   <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
@@ -375,9 +403,7 @@
                 <span class="fc-badge" data-i18n="badge.players">Players</span>
               </div>
               <p data-i18n="feat3.desc">
-                Find open matches near you, see spots filled in real time, join
-                with one tap — or create your own match and chat with your
-                squad.
+                Find open matches near you, see spots filled in real time, join with one tap — or host your own match and chat with your squad.
               </p>
               <div class="fc-foot">
                 <span class="fc-tag" data-i18n="feat3.tag">Matches</span>
@@ -386,29 +412,62 @@
             </div>
             <div class="feature-card reveal">
               <span class="feature-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                >
-                  <rect x="3" y="4" width="18" height="18" rx="2" />
-                  <path d="M16 2v4M8 2v4M3 10h18" />
-                  <path d="M8 14h3M8 18h5" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M19 19h2v2" />
                 </svg>
               </span>
               <div class="fc-head">
-                <h3 data-i18n="feat4.title">Track Your Bookings</h3>
+                <h3 data-i18n="feat4.title">Booking QR Pass</h3>
                 <span class="fc-badge" data-i18n="badge.players">Players</span>
               </div>
               <p data-i18n="feat4.desc">
-                All your reservations in one place — upcoming, past, and
-                cancelled — with venue details, times, prices, and full booking
-                history.
+                Every confirmed reservation gets a unique QR check-in pass and full booking history — show it at the gate and hit the pitch in seconds.
               </p>
               <div class="fc-foot">
-                <span class="fc-tag" data-i18n="feat4.tag">History</span>
+                <span class="fc-tag" data-i18n="feat4.tag">Check-in</span>
                 <span class="fc-num">04</span>
+              </div>
+            </div>
+            <div class="feature-card reveal">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+              </span>
+              <div class="fc-head">
+                <h3 data-i18n="featP5.title">Slot Waitlist Alerts</h3>
+                <span class="fc-badge" data-i18n="badge.players">Players</span>
+              </div>
+              <p data-i18n="featP5.desc">
+                Prime hour already taken? Tap Notify Me on any booked slot and get an instant push alert the moment it cancels so you can grab it first.
+              </p>
+              <div class="fc-foot">
+                <span class="fc-tag" data-i18n="featP5.tag">Waitlist</span>
+                <span class="fc-num">05</span>
+              </div>
+            </div>
+            <div class="feature-card reveal">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="4" width="20" height="16" rx="3" />
+                  <circle cx="8.5" cy="11" r="2.5" />
+                  <path d="M5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3M15 9h4M15 13h3" />
+                </svg>
+              </span>
+              <div class="fc-head">
+                <h3 data-i18n="featP6.title">Friends &amp; Player Cards</h3>
+                <span class="fc-badge" data-i18n="badge.players">Players</span>
+              </div>
+              <p data-i18n="featP6.desc">
+                Add friends, share your E7GZ Player Sports Card link with match stats, and invite your regular squad to any game in one tap.
+              </p>
+              <div class="fc-foot">
+                <span class="fc-tag" data-i18n="featP6.tag">Social</span>
+                <span class="fc-num">06</span>
               </div>
             </div>
           </div>
@@ -419,12 +478,7 @@
           <div class="features-grid">
             <div class="feature-card reveal">
               <span class="feature-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <path d="M3 3v16a2 2 0 0 0 2 2h16" />
                   <path d="M7 16l4-6 4 3 5-7" />
                 </svg>
@@ -434,93 +488,110 @@
                 <span class="fc-badge fc-badge-gray" data-i18n="badge.owners">Owners</span>
               </div>
               <p data-i18n="feat5.desc">
-                Today's revenue, bookings, and free slots at a glance — across
-                all your venues. Switch between facilities instantly and record
-                walk-in customers.
+                Today's revenue split (Platform vs. Cash), bookings, and open slots at a glance — across all your venues with 7 &amp; 30-day analytics.
               </p>
               <div class="fc-foot">
                 <span class="fc-tag" data-i18n="feat5.tag">Dashboard</span>
-                <span class="fc-num">05</span>
+                <span class="fc-num">01</span>
               </div>
             </div>
             <div class="feature-card reveal">
               <span class="feature-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+                  <rect x="7" y="7" width="4" height="4" />
+                  <rect x="13" y="7" width="4" height="4" />
+                  <rect x="7" y="13" width="4" height="4" />
+                  <path d="M13 13h4v4" />
+                </svg>
+              </span>
+              <div class="fc-head">
+                <h3 data-i18n="featO2.title">QR Check-in Scanner</h3>
+                <span class="fc-badge fc-badge-gray" data-i18n="badge.owners">Owners</span>
+              </div>
+              <p data-i18n="featO2.desc">
+                Scan player QR codes in under a second to confirm arrival, review saved payment receipts anytime, and block duplicate or old bookings.
+              </p>
+              <div class="fc-foot">
+                <span class="fc-tag" data-i18n="featO2.tag">QR Scanner</span>
+                <span class="fc-num">02</span>
+              </div>
+            </div>
+            <div class="feature-card reveal">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" />
+                  <path d="M16 14h.01M2 10h20" />
+                </svg>
+              </span>
+              <div class="fc-head">
+                <h3 data-i18n="featO3.title">Platform Dues &amp; Settlements</h3>
+                <span class="fc-badge fc-badge-gray" data-i18n="badge.owners">Owners</span>
+              </div>
+              <p data-i18n="featO3.desc">
+                Full financial transparency: see every app booking breakdown, your net earnings, E7GZ commission per stadium, and complete settlement history.
+              </p>
+              <div class="fc-foot">
+                <span class="fc-tag" data-i18n="featO3.tag">Accounting</span>
+                <span class="fc-num">03</span>
+              </div>
+            </div>
+            <div class="feature-card reveal">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <rect x="3" y="4" width="18" height="18" rx="2" />
                   <path d="M16 2v4M8 2v4M3 10h18" />
                   <circle cx="12" cy="15" r="2.5" />
                 </svg>
               </span>
               <div class="fc-head">
-                <h3 data-i18n="feat6.title">Daily Calendar</h3>
+                <h3 data-i18n="feat6.title">Daily Calendar &amp; Walk-ins</h3>
                 <span class="fc-badge fc-badge-gray" data-i18n="badge.owners">Owners</span>
               </div>
               <p data-i18n="feat6.desc">
-                Every booking on a clear timeline. See bookings, revenue, and
-                rate per hour for any day, and manage confirmed slots for each
-                venue.
+                Track every online and walk-in booking on one live timeline, collect remaining cash, and verify InstaPay transfer proofs fast.
               </p>
               <div class="fc-foot">
                 <span class="fc-tag" data-i18n="feat6.tag">Calendar</span>
-                <span class="fc-num">06</span>
+                <span class="fc-num">04</span>
               </div>
             </div>
             <div class="feature-card reveal">
               <span class="feature-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </span>
+              <div class="fc-head">
+                <h3 data-i18n="featO5.title">Recurring Slot Locks</h3>
+                <span class="fc-badge fc-badge-gray" data-i18n="badge.owners">Owners</span>
+              </div>
+              <p data-i18n="featO5.desc">
+                Block specific hours for academies, regular groups, or maintenance — one-time or weekly recurring — so they never clash with online bookings.
+              </p>
+              <div class="fc-foot">
+                <span class="fc-tag" data-i18n="featO5.tag">Slot Locks</span>
+                <span class="fc-num">05</span>
+              </div>
+            </div>
+            <div class="feature-card reveal">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <circle cx="12" cy="12" r="10" />
                   <path d="M12 6v6l4 2" />
                 </svg>
               </span>
               <div class="fc-head">
-                <h3 data-i18n="feat7.title">Weekly Hours Template</h3>
+                <h3 data-i18n="feat7.title">Weekly Hours &amp; Day/Night Pricing</h3>
                 <span class="fc-badge fc-badge-gray" data-i18n="badge.owners">Owners</span>
               </div>
               <p data-i18n="feat7.desc">
-                Set recurring opening hours once — future slots generate
-                automatically. Toggle days on or off, adjust open and close
-                times, and override any single day later.
+                Set opening hours (including 24/7 &amp; past-midnight slots) and separate morning/night hourly rates — bookable slots auto-generate every day.
               </p>
               <div class="fc-foot">
                 <span class="fc-tag" data-i18n="feat7.tag">Scheduling</span>
-                <span class="fc-num">07</span>
-              </div>
-            </div>
-            <div class="feature-card reveal">
-              <span class="feature-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                >
-                  <path d="M3 21h18M5 21V7l7-4 7 4v14" />
-                  <path d="M9 21v-4h6v4" />
-                  <path d="M9 11h.01M15 11h.01M12 13h.01" />
-                </svg>
-              </span>
-              <div class="fc-head">
-                <h3 data-i18n="feat8.title">Multi-Venue Management</h3>
-                <span class="fc-badge fc-badge-gray" data-i18n="badge.owners">Owners</span>
-              </div>
-              <p data-i18n="feat8.desc">
-                Register new venues, list photos, prices, and amenities, and
-                manage all your facilities from one app — with walk-in bookings
-                to keep everything accurate.
-              </p>
-              <div class="fc-foot">
-                <span class="fc-tag" data-i18n="feat8.tag">Venues</span>
-                <span class="fc-num">08</span>
+                <span class="fc-num">06</span>
               </div>
             </div>
           </div>
@@ -888,18 +959,18 @@
             </div>
             <div class="step reveal">
               <span class="step-num">03</span>
-              <h3 data-i18n="step3.title">Pick a Slot &amp; Pay</h3>
+              <h3 data-i18n="step3.title">Pick a Slot &amp; Pay via InstaPay</h3>
               <p data-i18n="step3.desc">
-                Choose an available time slot and pay securely with
-                card or mobile wallet.
+                Choose an available hour, pay in full or with a deposit via
+                InstaPay, and upload your transfer screenshot.
               </p>
             </div>
             <div class="step reveal">
               <span class="step-num">04</span>
-              <h3 data-i18n="step4.title">Play!</h3>
+              <h3 data-i18n="step4.title">Scan QR &amp; Play!</h3>
               <p data-i18n="step4.desc">
-                Show up and play — or host a match and invite players to fill
-                the spots.
+                Show your booking QR pass at the gate to check in — or host a
+                match and invite friends in one tap.
               </p>
             </div>
           </div>
@@ -1047,16 +1118,14 @@
             </div>
             <ol class="install-steps">
               <li data-i18n="install.and1">
-                Download the
+                Open E7GZ on
                 <a href="https://play.google.com/store/apps/details?id=com.e7gz.app" target="_blank" rel="noopener">Google Play</a>
-                to your phone
               </li>
               <li data-i18n="install.and2">
-                Tap <strong>Install</strong> on the E7GZ Google Play page
+                Tap <strong>Install</strong> to download the official app
               </li>
               <li data-i18n="install.and3">
-                Tap <strong>&ldquo;Install&rdquo;</strong>, then
-                <strong>Open</strong> the app
+                Tap <strong>Open</strong> and sign in or create your account in seconds
               </li>
             </ol>
             <p class="install-note" data-i18n="install.andNote">Install E7GZ safely from the Google Play Store.</p>
@@ -1111,6 +1180,94 @@
             </a>
             <span class="owner-note" data-i18n="owncta.note">Free to list · Published after review</span>
           </div>
+        </div>
+
+        <!-- Owner 40-second walkthrough videos (click-to-play YouTube facade) -->
+        <div class="owner-demos reveal">
+          <div class="owner-demos-head">
+            <span class="eyebrow" data-i18n="demos.eyebrow">40-SECOND OWNER WALKTHROUGHS</span>
+            <h3 data-i18n="demos.title">See how venue owners run their pitch on E7GZ</h3>
+          </div>
+          <div class="demos-grid">
+            <div class="demo-card" data-yt="mf_hhetDOgs">
+              <button type="button" class="demo-thumb" aria-label="Play Owner Dashboard video walkthrough">
+                <img src="https://i.ytimg.com/vi/mf_hhetDOgs/hqdefault.jpg" alt="Owner Dashboard & Analytics walkthrough" loading="lazy" />
+                <span class="demo-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+                <span class="demo-dur">0:41</span>
+              </button>
+              <div class="demo-meta">
+                <h4 data-i18n="demos.v1t">Dashboard &amp; Live Analytics</h4>
+                <p data-i18n="demos.v1d">Platform vs. cash split, court occupancy, and 30-day revenue trends.</p>
+              </div>
+            </div>
+
+            <div class="demo-card" data-yt="mOWjmbn4sSs">
+              <button type="button" class="demo-thumb" aria-label="Play QR Check-in Scanner video walkthrough">
+                <img src="https://i.ytimg.com/vi/mOWjmbn4sSs/hqdefault.jpg" alt="QR Check-in Scanner walkthrough" loading="lazy" />
+                <span class="demo-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+                <span class="demo-dur">0:42</span>
+              </button>
+              <div class="demo-meta">
+                <h4 data-i18n="demos.v2t">QR Check-in Scanner</h4>
+                <p data-i18n="demos.v2d">Verify bookings in under a second and block duplicate or old entries.</p>
+              </div>
+            </div>
+
+            <div class="demo-card" data-yt="WUSqaahXDlw">
+              <button type="button" class="demo-thumb" aria-label="Play Platform Dues video walkthrough">
+                <img src="https://i.ytimg.com/vi/WUSqaahXDlw/hqdefault.jpg" alt="Platform Dues & Settlements walkthrough" loading="lazy" />
+                <span class="demo-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+                <span class="demo-dur">0:44</span>
+              </button>
+              <div class="demo-meta">
+                <h4 data-i18n="demos.v3t">Platform Dues &amp; Settlements</h4>
+                <p data-i18n="demos.v3d">Every app booking breakdown, your net share, and full settlement log.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="faq.eyebrow">FAQ</span>
+          <h2 data-i18n="faq.title">Quick answers before kickoff</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary data-i18n="faq.q1">How do I book and pay for a court on E7GZ?</summary>
+            <p data-i18n="faq.a1">Pick a stadium, choose your court and available hours, then pay in full or with a deposit via InstaPay. Upload your transfer screenshot and the owner confirms your slot right away.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q2">Does E7GZ work on iPhone?</summary>
+            <p data-i18n="faq.a2">Yes — open www.e7gz.app in Safari and tap Share → Add to Home Screen. It runs full-screen with all features (bookings, matches, friends, QR pass) with no App Store download needed.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q3">What if the hour I want is already booked?</summary>
+            <p data-i18n="faq.a3">Tap Notify Me on any booked slot to join the Slot Waitlist. The instant that reservation cancels, E7GZ sends you a push notification so you can book it first.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q4">How does QR Check-in work at the venue?</summary>
+            <p data-i18n="faq.a4">Every confirmed booking generates a unique single-use QR pass. When you arrive, the owner scans it in under a second to log attendance and keep payment receipts verified.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q5">How much does it cost for venue owners to join?</summary>
+            <p data-i18n="faq.a5">Listing your venue is free and you pay 0% commission in your first month. Afterwards, every app booking and settlement is tracked transparently inside your Platform Dues screen.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q6">Can owners manage walk-ins and recurring academy hours?</summary>
+            <p data-i18n="faq.a6">Yes. Record walk-in guests at the desk in seconds and use Recurring Slot Locks to reserve weekly academy or maintenance hours so they never collide with online bookings.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -1229,7 +1386,21 @@
       </div>
     </footer>
 
-    <script src="js/script.js"></script>
-    <script src="js/i18n.js?v=20261023-hero-copy"></script>
+    <!-- Sticky mobile CTA (auto-adapts to Android vs iOS) -->
+    <div class="mobile-sticky-cta" id="mobileStickyCta" aria-hidden="true">
+      <a
+        id="mobileStickyLink"
+        href="https://play.google.com/store/apps/details?id=com.e7gz.app"
+        target="_blank"
+        rel="noopener"
+        class="btn btn-primary mobile-sticky-btn"
+      >
+        <span id="mobileStickyText" data-i18n="sticky.android">Get E7GZ on Google Play</span>
+      </a>
+      <button type="button" class="mobile-sticky-close" id="mobileStickyClose" aria-label="Dismiss">×</button>
+    </div>
+
+    <script src="js/script.js?v=20261220-v2"></script>
+    <script src="js/i18n.js?v=20261220-v2"></script>
   </body>
 </html>

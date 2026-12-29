@@ -174,3 +174,105 @@ document.querySelectorAll(".demo-card[data-yt]").forEach((card) => {
   window.addEventListener("resize", syncBar, { passive: true });
   syncBar();
 })();
+
+// Live partner stadiums ticker (hydrates from api.e7gz.app/stadiums with graceful fallback)
+(function () {
+  const track = document.getElementById("liveTickerTrack");
+  if (!track) return;
+
+  const duplicateForLoop = () => {
+    const items = Array.from(track.children);
+    items.forEach((node) => {
+      const clone = node.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      track.appendChild(clone);
+    });
+  };
+
+  fetch("https://api.e7gz.app/stadiums")
+    .then((r) => (r.ok ? r.json() : []))
+    .then((data) => {
+      const list = Array.isArray(data) ? data : (data && (data.content || data.data)) || [];
+      if (!list.length) {
+        duplicateForLoop();
+        return;
+      }
+      const isAr = document.documentElement.lang === "ar";
+      const pills = list.slice(0, 12).map((v) => {
+        const name = String(v.name || "E7GZ Venue").replace(/</g, "&lt;");
+        const city = String(v.city || v.location || (isAr ? "مصر" : "Egypt")).replace(/</g, "&lt;");
+        const price = v.pricePerHour || v.minPrice || v.morningPrice;
+        const priceTxt = price ? `${price} ${isAr ? "ج.م/س" : "EGP/hr"}` : (isAr ? "متاح الآن" : "Live slots");
+        const cta = isAr ? "احجز الآن ←" : "Book live →";
+        const url = `https://www.e7gz.app/venue/${encodeURIComponent(v.id)}`;
+        return `<a href="${url}" target="_blank" rel="noopener" class="ticker-pill"><span class="tp-dot"></span><strong>${name}</strong><span>${city} · ${priceTxt}</span><em>${cta}</em></a>`;
+      });
+      pills.push(
+        `<a href="#owner-fasttrack" class="ticker-pill ticker-pill-owner"><span class="tp-dot"></span><strong>${isAr ? "عندك ملعب؟" : "Own a Stadium?"}</strong><span>${isAr ? "0% عمولة أول شهر" : "0% commission Month 1"}</span><em>${isAr ? "سجّله مجاناً ←" : "List free →"}</em></a>`
+      );
+      track.innerHTML = pills.join("");
+      duplicateForLoop();
+    })
+    .catch(() => duplicateForLoop());
+})();
+
+// Interactive Owner Extra-Revenue Calculator
+(function () {
+  const hrsEl = document.getElementById("calcHrs");
+  const priceEl = document.getElementById("calcPrice");
+  const hrsVal = document.getElementById("calcHrsVal");
+  const priceVal = document.getElementById("calcPriceVal");
+  const outEl = document.getElementById("revCalcOut");
+  if (!hrsEl || !priceEl || !outEl) return;
+
+  const render = () => {
+    const h = Number(hrsEl.value) || 8;
+    const p = Number(priceEl.value) || 300;
+    const monthly = h * p * 4;
+    if (hrsVal) hrsVal.textContent = String(h);
+    if (priceVal) priceVal.textContent = String(p);
+    const isAr = document.documentElement.lang === "ar";
+    outEl.textContent = isAr
+      ? `+${monthly.toLocaleString("en-US")} ج.م / شهر`
+      : `+${monthly.toLocaleString("en-US")} EGP / mo`;
+  };
+
+  hrsEl.addEventListener("input", render);
+  priceEl.addEventListener("input", render);
+  const langBtn = document.getElementById("langToggle");
+  if (langBtn) langBtn.addEventListener("click", () => setTimeout(render, 20));
+  render();
+})();
+
+// Floating desktop Owner Fast-Track dock
+(function () {
+  const dock = document.getElementById("ownerFloatDock");
+  const closeBtn = document.getElementById("ownerFloatClose");
+  const fasttrack = document.getElementById("owner-fasttrack");
+  if (!dock) return;
+
+  let dismissed = false;
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      dismissed = true;
+      dock.classList.remove("show");
+      dock.setAttribute("aria-hidden", "true");
+    });
+  }
+
+  const syncDock = () => {
+    if (dismissed || window.innerWidth <= 720) {
+      dock.classList.remove("show");
+      return;
+    }
+    const ftRect = fasttrack ? fasttrack.getBoundingClientRect() : null;
+    const inFasttrack = ftRect && ftRect.top < window.innerHeight * 0.8 && ftRect.bottom > 120;
+    const show = window.scrollY > 520 && !inFasttrack;
+    dock.classList.toggle("show", show);
+    dock.setAttribute("aria-hidden", String(!show));
+  };
+
+  window.addEventListener("scroll", syncDock, { passive: true });
+  window.addEventListener("resize", syncDock, { passive: true });
+  syncDock();
+})();

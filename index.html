@@ -32,11 +32,13 @@
     <link rel="icon" type="image/png" href="assets/e7gz-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://api.e7gz.app" crossorigin />
+    <link rel="preload" as="image" href="assets/app-home.jpg" fetchpriority="high" />
     <link
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css?v=20261229" />
+    <link rel="stylesheet" href="css/style.css?v=20261229-v2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -198,8 +200,9 @@
             Book. Play.<br />Win with <span class="green">E7GZ</span>
           </h1>
           <p class="hero-sub" data-i18n="hero.sub">
-            E7GZ is your ultimate app for booking football fields, joining
-            matches, and connecting with players. Fast, easy, and reliable.
+            Stop calling 5 stadiums just to hear &ldquo;booked.&rdquo; See live open
+            football &amp; padel slots across Egypt, pay via InstaPay with zero
+            hidden markup, and hit the pitch tonight.
           </p>
 
           <div class="hero-actions" id="download">
@@ -318,6 +321,36 @@
       </div>
     </section>
 
+    <!-- ============ LIVE PARTNER STADIUMS TICKER ============ -->
+    <section class="live-ticker-band" aria-label="Live stadiums on E7GZ">
+      <div class="container live-ticker-head">
+        <span class="live-ticker-label">
+          <span class="dot-live" aria-hidden="true"></span>
+          <span data-i18n="ticker.label">Live on E7GZ right now — tap any stadium to book</span>
+        </span>
+        <a href="venues-egypt.html" class="live-ticker-all" data-i18n="ticker.all">All Egypt venues →</a>
+      </div>
+      <div class="live-ticker-viewport">
+        <div class="live-ticker-track" id="liveTickerTrack">
+          <a href="https://www.e7gz.app" target="_blank" rel="noopener" class="ticker-pill">
+            <span class="tp-dot"></span><strong>Football 5v5 &amp; 7v7</strong><span>Cairo · Giza · Delta</span><em>Book live →</em>
+          </a>
+          <a href="https://www.e7gz.app" target="_blank" rel="noopener" class="ticker-pill">
+            <span class="tp-dot"></span><strong>Padel Courts</strong><span>Live hourly EGP slots</span><em>Book live →</em>
+          </a>
+          <a href="https://www.e7gz.app" target="_blank" rel="noopener" class="ticker-pill">
+            <span class="tp-dot"></span><strong>Zero Player Markup</strong><span>Exact venue prices</span><em>Book live →</em>
+          </a>
+          <a href="https://www.e7gz.app" target="_blank" rel="noopener" class="ticker-pill">
+            <span class="tp-dot"></span><strong>InstaPay Checkout</strong><span>Full or deposit</span><em>Book live →</em>
+          </a>
+          <a href="#owner-fasttrack" class="ticker-pill ticker-pill-owner">
+            <span class="tp-dot"></span><strong>Own a Stadium?</strong><span>0% commission Month 1</span><em>List free →</em>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ OWNER FAST-TRACK SPOTLIGHT (Submit Before Downloading App) ============ -->
     <section class="section owner-fasttrack" id="owner-fasttrack">
       <div class="container">
@@ -347,6 +380,26 @@
                 <span data-i18n="ft.s3"><strong>Go live with your own booking link</strong> (<code>www.e7gz.app/venue/...</code>) ready for Instagram, Facebook, and WhatsApp.</span>
               </li>
             </ol>
+
+            <!-- Interactive Extra Revenue Calculator -->
+            <div class="rev-calc" id="revCalc">
+              <div class="rev-calc-top">
+                <span class="rev-calc-kicker" data-i18n="calc.kicker">Estimate your extra monthly income</span>
+                <strong class="rev-calc-result" id="revCalcOut">+9,600 EGP / mo</strong>
+              </div>
+              <div class="rev-calc-sliders">
+                <label class="rev-slider-row">
+                  <span><span data-i18n="calc.hrs">Empty hours filled / week</span>: <strong id="calcHrsVal">8</strong></span>
+                  <input type="range" id="calcHrs" min="2" max="40" step="1" value="8" />
+                </label>
+                <label class="rev-slider-row">
+                  <span><span data-i18n="calc.price">Your hourly rate (EGP)</span>: <strong id="calcPriceVal">300</strong></span>
+                  <input type="range" id="calcPrice" min="100" max="1200" step="50" value="300" />
+                </label>
+              </div>
+              <small class="rev-calc-note" data-i18n="calc.note">0 EGP commission in your first month · 0% forever on walk-ins</small>
+            </div>
+
             <div class="fasttrack-alt-actions">
               <a
                 href="https://wa.me/201155246156?text=Hi%20E7GZ%2C%20I%20own%20a%20stadium%20and%20want%20help%20listing%20it%20on%20E7GZ"
@@ -1533,8 +1586,21 @@
       <button type="button" class="mobile-sticky-close" id="mobileStickyClose" aria-label="Dismiss">×</button>
     </div>
 
-    <script src="js/script.js?v=20261229"></script>
-    <script src="js/i18n.js?v=20261229"></script>
-    <script src="js/form.js?v=20261229"></script>
+    <!-- Floating desktop Owner Fast-Track dock -->
+    <div class="owner-float-dock" id="ownerFloatDock" aria-hidden="true">
+      <a href="#owner-fasttrack" class="owner-float-link">
+        <span class="dot-live" aria-hidden="true"></span>
+        <span>
+          <strong data-i18n="dock.t">Own a Stadium?</strong>
+          <small data-i18n="dock.s">Submit in 30s · 0% Month 1</small>
+        </span>
+        <span class="owner-float-arrow" aria-hidden="true">→</span>
+      </a>
+      <button type="button" class="owner-float-close" id="ownerFloatClose" aria-label="Dismiss">×</button>
+    </div>
+
+    <script src="js/script.js?v=20261229-v2"></script>
+    <script src="js/i18n.js?v=20261229-v2"></script>
+    <script src="js/form.js?v=20261229-v2"></script>
   </body>
 </html>

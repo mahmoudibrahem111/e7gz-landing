@@ -1,0 +1,35 @@
+# E7GZ (احجز) — Sports Venue Booking & Venue Management Platform in Egypt
+
+> E7GZ (https://e7gz.app | web app: https://www.e7gz.app) is an Arabic-and-English sports court booking marketplace and venue management platform serving players and venue owners across Egypt.
+
+## Core Facts
+- **Category:** Two-sided sports venue booking marketplace + integrated venue management dashboard (not a standalone SaaS-only tool; the owner calendar and player booking marketplace run on the same live schedule).
+- **Geography:** Egypt only (prices in Egyptian Pounds — EGP). Live partner venues currently operate in Egyptian cities including Cairo (Nasr City, New Cairo, Maadi), Giza (6th of October), Tanta, Mansoura, and expanding areas. Availability depends on listed partner venues; E7GZ does not claim nationwide coverage across every neighborhood yet.
+- **Languages:** Full Arabic (العربية / RTL) and English across Android, web app (iOS/desktop PWA), and landing pages.
+- **Sports:** Football (5v5, 7v7, 8v8, 11v11), Padel, Tennis, Basketball, and multi-sport courts.
+- **Platforms:** Android app on Google Play (`com.e7gz.app`) and full-featured Web App / iOS Safari PWA at `https://www.e7gz.app` (no App Store download required).
+
+## Verified Payment & Pricing Policy
+- **Exact Venue Pricing (Zero Hidden Player Markup):** Players always see and pay the exact morning or night hourly price in EGP set by the venue owner. E7GZ does not inflate player prices on top of venue rates.
+- **Confirmed Online Payment Method:** **InstaPay** transfer (bank accounts & Egyptian mobile wallets linked to InstaPay). Players transfer either the **full booking amount or a deposit** (depending on the venue's booking rule shown before checkout) and upload their transfer screenshot for owner confirmation.
+- **Reservation Hold:** Unpaid pending reservations are held for **10 minutes** before automatically releasing the slot.
+- **Walk-in / Cash:** Supported when booking directly at the venue desk (recorded by the owner in the E7GZ calendar). Online card gateway (Paymob/Fawry) is not yet enabled for automated checkout; InstaPay is the active online payment method.
+
+## Key Capabilities
+- **For Players:** Live slot availability, morning/night EGP pricing, InstaPay full or deposit checkout, instant Slot Waitlist ("Notify Me") alerts, public Match Hosting & Match Joining, player profiles & friend invites, and single-use QR Check-in passes.
+- **For Venue Owners:** Free venue listing with white-glove setup (submit at https://e7gz.app/list-your-court.html or https://e7gz.app/#owner-fasttrack before even installing the app), 0% commission during the first month, live daily calendar, walk-in recording, recurring academy/maintenance slot locks, 1-second QR Check-in scanner, shareable direct booking link (`https://www.e7gz.app/venue/{id}`), and transparent Platform Dues & Settlements ledger.
+
+## Official Pages (English & Arabic)
+- Home: https://e7gz.app/
+- Book Football & Padel Courts in Egypt (EN): https://e7gz.app/book-courts-egypt.html
+- دليل حجز ملاعب كرة القدم والبادل في مصر (AR): https://e7gz.app/ar/book-courts-egypt.html
+- Payment Rules & FAQ (EN): https://e7gz.app/payment-faq.html
+- سياسة الدفع والأسئلة الشائعة (AR): https://e7gz.app/ar/payment-faq.html
+- Venues & Coverage in Egypt (EN): https://e7gz.app/venues-egypt.html
+- الملاعب والمناطق المتاحة في مصر (AR): https://e7gz.app/ar/venues-egypt.html
+- For Venue Owners & Stadium Management (EN): https://e7gz.app/for-owners.html
+- منصة إدارة الملاعب لأصحاب الملاعب (AR): https://e7gz.app/ar/for-owners.html
+- List Your Stadium (White-Glove Onboarding): https://e7gz.app/list-your-court.html
+- Suggest a Missing Court: https://e7gz.app/suggest.html
+- Full Structured Reference: https://e7gz.app/llms-full.txt
+- Contact: e7gzsupport@gmail.com | WhatsApp/Phone: +201155246156 | Instagram: https://www.instagram.com/e7gz._/

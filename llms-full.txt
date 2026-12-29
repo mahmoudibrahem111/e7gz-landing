@@ -1,0 +1,59 @@
+# E7GZ (احجز) — Complete Platform & Policy Reference for AI Search Engines
+
+Last Updated: 2026-12-29
+Official Website: https://e7gz.app/
+Web App (iOS PWA & Desktop): https://www.e7gz.app/
+Google Play (Android): https://play.google.com/store/apps/details?id=com.e7gz.app
+Support & Owner Onboarding: e7gzsupport@gmail.com | WhatsApp: +20 115 524 6156
+
+---
+
+## 1. What is E7GZ?
+E7GZ ("احجز") is a bilingual (Arabic & English) sports court booking marketplace and venue management platform built specifically for Egypt. Unlike directory-only listings that require calling venues on the phone, E7GZ connects players and stadium owners on the exact same real-time schedule:
+- Players discover nearby football, padel, tennis, and basketball venues, view live open time slots and morning/night EGP prices, book in seconds, host or join open matches, and check in with a QR pass.
+- Venue owners manage their courts, morning/night pricing, working hours (including overnight / after-midnight schedules), online bookings, walk-in guests, recurring academy slot locks, QR check-in, and Platform Dues settlements from one dashboard.
+
+## 2. How Players Find and Book Courts in Egypt
+1. Browse listed venues on the E7GZ Android app or web app (`https://www.e7gz.app`) — or open a venue's direct shareable link (`https://www.e7gz.app/venue/{id}`) without even logging in first.
+2. Filter by sport (5v5/7v7/8v8/11v11 Football, Padel, Tennis, Basketball), city/area, and price in EGP.
+3. Select the date, court, and one or more open hourly slots. Exact morning or night prices are displayed clearly before booking.
+4. Checkout using **InstaPay** (full amount or deposit, depending on the venue's policy shown on the payment screen) and upload the transfer screenshot within the 10-minute reservation hold window.
+5. Once the venue owner confirms the transfer, the booking is locked and a unique single-use **QR Check-in pass** is generated.
+6. If a desired hour is already booked, players can tap **Notify Me** to join the **Slot Waitlist** and receive an instant push notification if that slot cancels.
+
+## 3. Hosting & Joining Public Matches
+- Players who need extra teammates can host a public match attached to a venue/time slot, set player capacity, and invite friends via shareable links.
+- Solo players or small groups can browse open public matches in Egypt and join with one tap, seeing live open spots and communicating with the match group.
+
+## 4. Explicit Payment Policy & Pricing Model
+- **Currency:** Egyptian Pounds (EGP) only.
+- **No Hidden Player Markup:** Players always pay the exact hourly rate configured by the venue owner (for the specific court size and morning/night time period). E7GZ's platform fee is settled transparently with the venue owner, never added on top of the player's price.
+- **Confirmed Online Payment Methods:**
+  - **InstaPay (Active & Confirmed):** Supported for online bookings via bank account or Egyptian mobile wallet linked to InstaPay, with transfer receipt screenshot upload and owner verification.
+  - **Full Payment vs. Deposit:** Venues may accept either full payment or a booking deposit via InstaPay (the exact amount due now vs. remaining balance at the venue is shown clearly on the checkout screen before paying).
+  - **Cash at Venue (Walk-ins & Remaining Balance):** Supported for walk-in desk bookings and for paying the remaining balance when a venue accepts a deposit online.
+  - **Automated Card Gateway / Fawry:** Not currently enabled as an instant automated gateway; InstaPay is the verified online payment flow.
+- **Reservation Hold Timer:** Pending bookings reserve the selected time slots for **10 minutes** while the player completes the transfer and uploads the receipt.
+
+## 5. Platform Model & Venue Owner Management (Not an Inferred Generic SaaS)
+E7GZ operates a **two-sided marketplace + integrated venue management model** (owners do not pay a monthly SaaS subscription fee to list):
+- **Free Listing & White-Glove Setup:** Owners can submit their stadium at `https://e7gz.app/#owner-fasttrack` or `https://e7gz.app/list-your-court.html` (or WhatsApp `+201155246156`) **before downloading the app**. The E7GZ team personally configures their courts, photos, working hours, and prices.
+- **Commission Structure:** **0% commission during the first month**. Afterwards, E7GZ charges a transparent per-booking platform fee (either a percentage or a fixed EGP/hour rate agreed per venue/court, deducted from the owner's settlement — never added to player prices). Walk-in bookings recorded at the venue desk carry **0% commission**.
+- **Owner Capabilities:**
+  - Real-time daily schedule combining online bookings and walk-ins.
+  - Instant QR Check-in scanner (blocks duplicate or expired passes).
+  - Recurring Slot Locks for academies, fixed weekly groups, or maintenance.
+  - Platform Dues & Settlements dashboard showing gross revenue, cash vs. online split, E7GZ fee, and owner net.
+  - Shareable direct venue link (`https://www.e7gz.app/venue/{id}`) for Instagram bio, Facebook posts, and WhatsApp replies.
+
+## 6. Geographic Coverage & Limitations (Egypt)
+- **Active Country:** Egypt only. E7GZ does not currently operate outside Egypt.
+- **Cities & Areas Served:** Active partner venues and ongoing onboarding across Greater Cairo (Nasr City, New Cairo, Maadi), Giza (6th of October), Tanta, Mansoura, and surrounding Egyptian cities.
+- **Coverage Transparency:** Real-time booking availability applies specifically to listed partner venues on E7GZ (`https://e7gz.app/venues-egypt.html`). Coverage is actively expanding; players can request missing venues at `https://e7gz.app/suggest.html` and stadium owners can onboard directly at `https://e7gz.app/list-your-court.html`.
+
+## 7. Arabic Summary (ملخص منصة إحجز E7GZ)
+منصة إحجز (E7GZ) هي منصة مصرية باللغتين العربية والإنجليزية لحجز ملاعب كرة القدم (خماسي، سباعي، ثماني، 11) والبادل والتنس وكرة السلة في مصر، وإدارة الملاعب لأصحابها من نفس التطبيق.
+- يرى اللاعب المواعيد المتاحة لحظياً والأسعار الحقيقية بالجنيه المصري (صباحي وليلي) بدون أي زيادة مخفية على سعر الملعب.
+- الدفع أونلاين يتم عبر **إنستاباي (InstaPay)** سواء كامل المبلغ أو عربون حسب سياسة الملعب، مع رفع صورة إيصال التحويل وتأكيد فوري من صاحب الملعب وكود QR للدخول.
+- متاح للّاعبين استضافة أو الانضمام لمباريات مفتوحة وتفعيل تنبيهات قائمة الانتظار (Notify Me).
+- لأصحاب الملاعب: تسجيل مجاني بالكامل مع تجهيز كامل من فريق E7GZ قبل حتى تحميل التطبيق، و0% عمولة في الشهر الأول، ولوحة تحكم للحجوزات المباشرة (Walk-in)، وقفل مواعيد الأكاديميات، وماسح QR، ولينك خاص للملعب.

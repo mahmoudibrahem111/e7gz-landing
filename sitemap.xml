@@ -1,9 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://e7gz.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://e7gz.app/book-courts-egypt.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://e7gz.app/book-courts-egypt.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://e7gz.app/ar/book-courts-egypt.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://e7gz.app/ar/book-courts-egypt.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://e7gz.app/ar/book-courts-egypt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://e7gz.app/book-courts-egypt.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://e7gz.app/payment-faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://e7gz.app/payment-faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://e7gz.app/ar/payment-faq.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://e7gz.app/ar/payment-faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://e7gz.app/ar/payment-faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://e7gz.app/payment-faq.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://e7gz.app/venues-egypt.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://e7gz.app/venues-egypt.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://e7gz.app/ar/venues-egypt.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://e7gz.app/ar/venues-egypt.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://e7gz.app/ar/venues-egypt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://e7gz.app/venues-egypt.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://e7gz.app/for-owners.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://e7gz.app/for-owners.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://e7gz.app/ar/for-owners.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://e7gz.app/ar/for-owners.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://e7gz.app/ar/for-owners.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://e7gz.app/for-owners.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://e7gz.app/list-your-court.html</loc>
@@ -14,6 +71,11 @@
     <loc>https://e7gz.app/suggest.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://e7gz.app/llms.txt</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://e7gz.app/privacy.html</loc>

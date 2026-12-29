@@ -36,7 +36,7 @@
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css?v=20261220-v2" />
+    <link rel="stylesheet" href="css/style.css?v=20261229" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -70,7 +70,7 @@
             "applicationCategory": "SportsApplication",
             "url": "https://www.e7gz.app",
             "downloadUrl": "https://play.google.com/store/apps/details?id=com.e7gz.app",
-            "description": "E7GZ lets players discover and book football, padel and multi-sport courts in Egypt with real-time availability, InstaPay payments, slot waitlist alerts, and QR check-in — and lets venue owners manage bookings, QR check-in, slot locks, and platform dues.",
+            "description": "E7GZ is a bilingual (Arabic and English) sports court booking marketplace and venue management platform in Egypt for football, padel, tennis, and basketball. Players browse real-time availability, see exact venue-set morning/night prices in EGP with zero hidden markup, pay via InstaPay (full payment or deposit depending on venue) or cash for walk-ins, join or host public matches, and check in via QR pass. Venue owners use E7GZ to manage live schedules, walk-ins, recurring academy locks, QR check-in, and Platform Dues settlements.",
             "inLanguage": ["en", "ar"],
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" },
             "publisher": { "@id": "https://e7gz.app/#org" }
@@ -159,6 +159,10 @@
             <span class="lt-ar">العربية</span>
             <span class="lt-en">EN</span>
           </button>
+          <a href="#owner-fasttrack" class="nav-owner-pill" data-i18n="nav.listOwner">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Own a Stadium? List Free
+          </a>
           <a href="#download" class="btn btn-primary btn-sm" data-i18n="nav.download">Download App</a>
           <button
             class="hamburger"
@@ -218,6 +222,16 @@
               <small class="dl-note" data-i18n="hero.webNote">For iPhone — opens in Safari, no download</small>
             </div>
           </div>
+
+          <a href="#owner-fasttrack" class="hero-owner-bar">
+            <span class="hero-owner-bar-left">
+              <span class="hero-owner-badge" data-i18n="hero.ownerBadge">Venue Owners</span>
+              <span class="hero-owner-text" data-i18n="hero.ownerBar">
+                Own a football or padel stadium? <strong>Submit it in 30 seconds</strong> — our team sets up everything for you.
+              </span>
+            </span>
+            <span class="hero-owner-go" data-i18n="hero.ownerGo">List free →</span>
+          </a>
 
         <ul class="hero-perks">
           <li>
@@ -304,6 +318,125 @@
       </div>
     </section>
 
+    <!-- ============ OWNER FAST-TRACK SPOTLIGHT (Submit Before Downloading App) ============ -->
+    <section class="section owner-fasttrack" id="owner-fasttrack">
+      <div class="container">
+        <div class="fasttrack-shell reveal">
+          <div class="fasttrack-copy">
+            <span class="fasttrack-pill">
+              <span class="dot-live" aria-hidden="true"></span>
+              <span data-i18n="ft.pill">White-glove setup · 0% first month</span>
+            </span>
+            <h2 data-i18n="ft.title">
+              Own a football or padel stadium? <span class="hl">Submit it here — we set up everything for you.</span>
+            </h2>
+            <p class="fasttrack-lead" data-i18n="ft.lead">
+              No need to download the app or configure anything yourself. Drop your stadium details in 30 seconds and our team will personally contact you on WhatsApp, set up your courts, morning/night EGP prices, and live schedule, and hand you a ready-to-share booking link.
+            </p>
+            <ol class="fasttrack-steps">
+              <li>
+                <span class="fasttrack-num">1</span>
+                <span data-i18n="ft.s1"><strong>Submit your stadium right here</strong> — before downloading the app or creating an account.</span>
+              </li>
+              <li>
+                <span class="fasttrack-num">2</span>
+                <span data-i18n="ft.s2"><strong>We reach out on WhatsApp</strong> and build your courts, photos, working hours, and exact pricing for you.</span>
+              </li>
+              <li>
+                <span class="fasttrack-num">3</span>
+                <span data-i18n="ft.s3"><strong>Go live with your own booking link</strong> (<code>www.e7gz.app/venue/...</code>) ready for Instagram, Facebook, and WhatsApp.</span>
+              </li>
+            </ol>
+            <div class="fasttrack-alt-actions">
+              <a
+                href="https://wa.me/201155246156?text=Hi%20E7GZ%2C%20I%20own%20a%20stadium%20and%20want%20help%20listing%20it%20on%20E7GZ"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-whatsapp"
+              >
+                <span data-i18n="ft.wa">Chat on WhatsApp Now</span>
+              </a>
+              <a href="list-your-court.html" class="btn btn-ghost" data-i18n="ft.fullForm">
+                Open full listing form →
+              </a>
+            </div>
+          </div>
+
+          <div class="fasttrack-form-card form-main">
+            <div class="fasttrack-form-head">
+              <h3 data-i18n="ft.formTitle">Submit your stadium in 30s</h3>
+              <span data-i18n="ft.formBadge">100% Free</span>
+            </div>
+            <form data-form="quick-owner" data-type="OWNER" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label for="qt-name" data-i18n="f.name">Full name</label>
+                  <input id="qt-name" name="name" type="text" required autocomplete="name" placeholder="e.g. Ahmed Mohamed" data-i18n-ph="f.namePh" />
+                  <div class="field-err"></div>
+                </div>
+                <div class="field">
+                  <label for="qt-phone" data-i18n="f.phone">Phone / WhatsApp</label>
+                  <input id="qt-phone" name="phone" type="tel" required autocomplete="tel" placeholder="01X XXXX XXXX" />
+                  <div class="field-err"></div>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="qt-court" data-i18n="f.court">Stadium / Court name</label>
+                  <input id="qt-court" name="courtName" type="text" required placeholder="e.g. El Forsan Sporting Turf" data-i18n-ph="f.courtPh" />
+                  <div class="field-err"></div>
+                </div>
+                <div class="field">
+                  <label for="qt-city" data-i18n="f.city">City / Area</label>
+                  <input id="qt-city" name="city" type="text" required placeholder="e.g. Nasr City, Cairo" data-i18n-ph="f.cityPh" />
+                  <div class="field-err"></div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="qt-maps" data-i18n="f.maps">Google Maps link</label>
+                <input id="qt-maps" name="mapsLink" type="url" required placeholder="https://maps.google.com/..." data-i18n-ph="f.mapsPh" />
+                <div class="field-err"></div>
+              </div>
+              <div class="field">
+                <label data-i18n="f.sports">Sports played here</label>
+                <div class="chip-group" data-req-group>
+                  <label class="chip"><input type="checkbox" name="sports" value="FOOTBALL" data-sport checked /><span data-i18n="f.football">Football</span></label>
+                  <label class="chip"><input type="checkbox" name="sports" value="PADEL" data-sport /><span data-i18n="f.padel">Padel</span></label>
+                  <label class="chip"><input type="checkbox" name="sports" value="TENNIS" data-sport /><span data-i18n="f.tennis">Tennis</span></label>
+                  <label class="chip"><input type="checkbox" name="sports" value="BASKETBALL" data-sport /><span data-i18n="f.basketball">Basketball</span></label>
+                </div>
+                <div class="chip-group-hint" data-i18n="f.sportsHint">Pick at least one</div>
+              </div>
+              <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="form-banner" role="alert"></div>
+              <button type="submit" class="btn btn-primary btn-lg fasttrack-submit-btn" data-i18n="ft.submit">
+                Submit My Stadium Free →
+              </button>
+              <span class="fasttrack-micro" data-i18n="ft.micro">
+                Free to list · 0% commission first month · We follow up on WhatsApp.
+              </span>
+            </form>
+
+            <div class="thanks-box">
+              <div class="thanks-icon">&#10003;</div>
+              <h3 data-i18n="ft.thanksT">Received — we'll contact you shortly!</h3>
+              <p data-i18n="ft.thanksD">Our team will message you on WhatsApp to set up your courts, prices, and booking link.</p>
+              <div class="thanks-actions">
+                <a
+                  href="https://wa.me/201155246156?text=Hi%20E7GZ%2C%20I%20just%20submitted%20my%20stadium%20on%20e7gz.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                  data-i18n="ft.thanksWa"
+                >
+                  Message us on WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ============ FEATURES ============ -->
     <section class="section features" id="features">
@@ -1336,10 +1469,10 @@
 
           <nav class="footer-col">
             <h4 data-i18n="footer.explore">Explore</h4>
-            <a href="#features" data-i18n="nav.features">Features</a>
-            <a href="#screenshots" data-i18n="nav.screenshots">Screenshots</a>
-            <a href="#how-it-works" data-i18n="nav.how">How It Works</a>
-            <a href="#prices" data-i18n="nav.prices">Prices</a>
+            <a href="book-courts-egypt.html" data-i18n="footer.bookGuide">Book Courts in Egypt</a>
+            <a href="venues-egypt.html" data-i18n="footer.venuesEgypt">Venues in Egypt</a>
+            <a href="payment-faq.html" data-i18n="footer.payFaq">Payments &amp; FAQ</a>
+            <a href="for-owners.html" data-i18n="footer.forOwners">For Venue Owners</a>
             <a href="suggest.html" data-i18n="footer.suggest">Suggest a Court</a>
           </nav>
 
@@ -1400,7 +1533,8 @@
       <button type="button" class="mobile-sticky-close" id="mobileStickyClose" aria-label="Dismiss">×</button>
     </div>
 
-    <script src="js/script.js?v=20261220-v2"></script>
-    <script src="js/i18n.js?v=20261220-v2"></script>
+    <script src="js/script.js?v=20261229"></script>
+    <script src="js/i18n.js?v=20261229"></script>
+    <script src="js/form.js?v=20261229"></script>
   </body>
 </html>

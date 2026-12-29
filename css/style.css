@@ -3270,3 +3270,167 @@ html[dir="rtl"] .owner-float-dock {
   gap: 8px;
   flex-wrap: wrap;
 }
+
+/* ============ Phone Viewport Polish (<= 640px, EN + AR RTL) ============ */
+@media (max-width: 640px) {
+  html, body {
+    overflow-x: clip;
+  }
+
+  .hero-owner-bar {
+    padding: 12px 14px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+  .hero-owner-bar-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .hero-owner-text {
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+  .hero-owner-go {
+    align-self: flex-end;
+    font-size: 0.82rem;
+  }
+
+  .live-ticker-band {
+    padding: 14px 0 20px;
+  }
+  .live-ticker-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .live-ticker-label {
+    font-size: 0.76rem;
+  }
+  .ticker-pill {
+    padding: 8px 13px;
+    gap: 8px;
+    font-size: 0.8rem;
+  }
+
+  .player-request-strip {
+    padding: 14px;
+    gap: 12px;
+    border-radius: 14px;
+  }
+  .player-request-copy strong {
+    font-size: 0.86rem;
+  }
+  .player-request-actions {
+    width: 100%;
+  }
+  .player-request-actions .btn {
+    flex: 1 1 130px;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+  }
+
+  .owner-fasttrack {
+    padding: 18px 0 56px;
+  }
+  .fasttrack-shell {
+    padding: 20px 14px;
+    border-radius: 20px;
+    gap: 20px;
+  }
+  .fasttrack-pill {
+    font-size: 0.72rem;
+    padding: 5px 11px;
+  }
+  .fasttrack-copy h2 {
+    font-size: 1.42rem;
+    line-height: 1.24;
+  }
+  .fasttrack-lead {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .fasttrack-steps li {
+    font-size: 0.86rem;
+    gap: 10px;
+  }
+
+  .rev-calc {
+    padding: 14px;
+    gap: 12px;
+  }
+  .rev-calc-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .rev-calc-result {
+    font-size: 1.28rem;
+  }
+  .rev-calc-sliders {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .rev-slider-row input[type="range"] {
+    height: 28px;
+  }
+
+  .fasttrack-alt-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .fasttrack-alt-actions .btn-whatsapp,
+  .fasttrack-alt-actions .btn-ghost {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    padding: 13px 16px;
+  }
+
+  .fasttrack-form-card {
+    padding: 18px 14px;
+    border-radius: 18px;
+  }
+  .fasttrack-form-head h3 {
+    font-size: 1rem;
+  }
+  /* 16px prevents iOS Safari auto-zoom on input focus */
+  .fasttrack-form-card input[type="text"],
+  .fasttrack-form-card input[type="tel"],
+  .fasttrack-form-card input[type="url"] {
+    font-size: 16px;
+    padding: 11px 12px;
+  }
+  .fasttrack-form-card .chip {
+    padding: 8px 11px;
+    font-size: 0.82rem;
+  }
+
+  .guide-hero {
+    padding: 96px 0 36px;
+  }
+  .guide-hero h1 {
+    font-size: 1.65rem;
+  }
+  .guide-hero p.guide-lead {
+    font-size: 0.94rem;
+  }
+  .guide-section {
+    padding: 36px 0;
+  }
+  .guide-card {
+    padding: 18px 16px;
+  }
+  .guide-table th,
+  .guide-table td {
+    padding: 11px 12px;
+    font-size: 0.84rem;
+  }
+  .guide-links-strip a {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
